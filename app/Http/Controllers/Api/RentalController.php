@@ -21,7 +21,7 @@ class RentalController extends Controller
 {
     public function index(Request $request)
     {
-        $rentals = Rental::with(['rentalItems.item', 'rentalCoupons.coupon'])
+        $rentals = Rental::with(['rentalItems.item.brand', 'rentalItems.item.category', 'rentalCoupons.coupon'])
             ->where('user_id', $request->user()->id)
             ->latest()
             ->get();
@@ -31,7 +31,7 @@ class RentalController extends Controller
 
     public function show($id, Request $request)
     {
-        $rental = Rental::with(['rentalItems.item', 'rentalCoupons.coupon'])
+        $rental = Rental::with(['rentalItems.item.brand', 'rentalItems.item.category', 'rentalCoupons.coupon'])
             ->where('user_id', $request->user()->id)
             ->findOrFail($id);
 
@@ -40,7 +40,7 @@ class RentalController extends Controller
 
     public function showByUuid(string $uuid, Request $request)
     {
-        $rental = Rental::with(['rentalItems.item', 'rentalCoupons.coupon'])
+        $rental = Rental::with(['rentalItems.item.brand', 'rentalItems.item.category', 'rentalCoupons.coupon'])
             ->where('user_id', $request->user()->id)
             ->where('uuid', $uuid)
             ->firstOrFail();
@@ -70,6 +70,7 @@ class RentalController extends Controller
             $days = $rentalStart->diffInDays($rentalEnd) ?: 1;
 
             // Cek ketersediaan stok per item untuk periode yang diminta.
+            // CATATAN: Hanya cek ketersediaan, jangan deduct inventory dulu
             $preparedItems = [];
             foreach ($request->items as $input) {
                 $item = null;
@@ -89,9 +90,10 @@ class RentalController extends Controller
                     ]);
                 }
 
+                // Hanya hitung yang CONFIRMED, bukan unpaid
                 $reservedFromRentals = RentalItem::where('item_id', $item->id)
                     ->whereHas('rental', function ($query) use ($rentalStart, $rentalEnd) {
-                        $query->whereIn('status', ['pending', 'confirmed', 'ongoing', 'late'])
+                        $query->whereIn('status', ['confirmed', 'ongoing', 'late', 'completed'])
                             ->where(function ($query) use ($rentalStart, $rentalEnd) {
                                 $query->whereBetween('rental_date', [$rentalStart, $rentalEnd])
                                     ->orWhereBetween('return_due_date', [$rentalStart, $rentalEnd])
@@ -116,7 +118,7 @@ class RentalController extends Controller
                     ->sum('quantity');
 
                 $totalReserved = $reservedFromRentals + $reservedFromReservations;
-                $availableQty = max($item->quantity_total - $totalReserved, 0);
+                $availableQty = max($item->quantity_available - $totalReserved, 0);
 
                 if ($availableQty < $input['quantity']) {
                     throw ValidationException::withMessages([
@@ -127,10 +129,10 @@ class RentalController extends Controller
                 $preparedItems[] = [
                     'item' => $item,
                     'quantity' => $input['quantity'],
-                    'reservedTotal' => $totalReserved,
                 ];
             }
 
+            // STEP 1: Create Rental dengan status 'unpaid' (belum bayar)
             $rental = Rental::create([
                 'user_id' => $user->id,
                 'rental_code' => $rental_code,
@@ -139,16 +141,15 @@ class RentalController extends Controller
                 'total_price' => 0,
                 'discount_total' => 0,
                 'grand_total' => 0,
-                'status' => 'pending',
-                'payment_status' => 'unpaid',
-                'deposit_status' => 'unpaid',
+                'status' => 'unpaid',
                 'notes' => $request->notes,
             ]);
 
+            // STEP 2: Create RentalItems (tapi JANGAN deduct inventory dulu)
             foreach ($preparedItems as $prepared) {
                 $item = $prepared['item'];
                 $price = $item->rental_price_per_day * $prepared['quantity'] * $days;
-                $rentalItem = RentalItem::create([
+                RentalItem::create([
                     'rental_id' => $rental->id,
                     'item_id' => $item->id,
                     'quantity' => $prepared['quantity'],
@@ -156,32 +157,9 @@ class RentalController extends Controller
                     'total_price' => $price,
                 ]);
                 $total_price += $price;
-
-                // Perbarui stok tersedia berdasar total stok dikurangi reservasi periode ini.
-                $updatedAvailable = max($item->quantity_total - ($prepared['reservedTotal'] + $prepared['quantity']), 0);
-                $item->update(['quantity_available' => $updatedAvailable]);
-
-                // Simpan reservasi anti-overlap.
-                Reservation::create([
-                    'item_id' => $item->id,
-                    'user_id' => $user->id,
-                    'rental_id' => $rental->id,
-                    'start_at' => $rentalStart,
-                    'end_at' => $rentalEnd,
-                    'quantity' => $prepared['quantity'],
-                    'status' => 'confirmed',
-                ]);
-
-                // Log pergerakan stok dasar.
-                InventoryMovement::create([
-                    'item_id' => $item->id,
-                    'rental_item_id' => $rentalItem->id,
-                    'source' => 'reservation',
-                    'quantity_change' => -$prepared['quantity'],
-                    'notes' => "Reservasi untuk rental {$rental->rental_code}",
-                ]);
             }
 
+            // STEP 3: Apply coupon if provided
             $discount_value = 0;
             if ($request->coupon_code) {
                 $coupon = Coupon::where('code', $request->coupon_code)
@@ -203,13 +181,77 @@ class RentalController extends Controller
                 }
             }
 
+            // STEP 4: Update rental dengan total price
             $rental->update([
                 'total_price' => $total_price,
                 'discount_total' => $discount_value,
                 'grand_total' => max($total_price - $discount_value, 0),
             ]);
 
-            return response()->json(['success' => true, 'data' => $rental->load('rentalItems.item', 'rentalCoupons.coupon')]);
+            return response()->json([
+                'success' => true,
+                'message' => 'Pesanan dibuat. Silahkan lakukan pembayaran untuk mengkonfirmasi.',
+                'data' => $rental->load('rentalItems.item.brand', 'rentalItems.item.category', 'rentalCoupons.coupon')
+            ]);
+        });
+    }
+
+    /**
+     * Confirm rental setelah payment terverifikasi
+     * Dijalankan saat payment dikonfirmasi oleh admin
+     */
+    public function confirm(string $uuid, Request $request)
+    {
+        return DB::transaction(function () use ($uuid, $request) {
+            $rental = Rental::where('uuid', $uuid)
+                ->where('user_id', $request->user()->id)
+                ->firstOrFail();
+
+            if ($rental->status !== 'unpaid') {
+                throw ValidationException::withMessages([
+                    'rental' => 'Rental sudah dikonfirmasi atau dibatalkan.',
+                ]);
+            }
+
+            // Update status menjadi confirmed
+            $rental->update(['status' => 'confirmed']);
+
+            // STEP 1: Deduct inventory untuk setiap item
+            $rentalStart = Carbon::parse($rental->rental_date);
+            $rentalEnd = Carbon::parse($rental->return_due_date);
+
+            foreach ($rental->rentalItems as $rentalItem) {
+                $item = $rentalItem->item;
+                $quantity = $rentalItem->quantity;
+
+                // Deduct quantity_available
+                $item->decrement('quantity_available', $quantity);
+
+                // Log inventory movement
+                InventoryMovement::create([
+                    'item_id' => $item->id,
+                    'type' => 'out',
+                    'quantity' => $quantity,
+                    'notes' => "Rental dikonfirmasi: {$rental->rental_code}",
+                ]);
+
+                // Create reservation untuk anti-overlap
+                Reservation::create([
+                    'item_id' => $item->id,
+                    'user_id' => $rental->user_id,
+                    'rental_id' => $rental->id,
+                    'reservation_date' => $rental->rental_date,
+                    'notes' => "Rental {$rental->rental_code}",
+                    'status' => 'confirmed',
+                ]);
+            }
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Rental berhasil dikonfirmasi. Inventory sudah diupdate.',
+                'data' => $rental->load('rentalItems.item.brand', 'rentalItems.item.category', 'rentalCoupons.coupon')
+            ]);
         });
     }
 }
+

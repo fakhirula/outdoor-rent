@@ -21,7 +21,7 @@ return new class extends Migration
             $table->date('return_actual_date')->nullable();
             $table->decimal('discount_total', 10, 2)->default(0);
             $table->decimal('grand_total', 10, 2);
-            $table->enum('status', ['pending', 'confirmed', 'ongoing', 'returned', 'late', 'cancelled']);
+            $table->enum('status', ['unpaid', 'pending', 'confirmed', 'ongoing', 'completed', 'returned', 'late', 'cancelled']);
             $table->decimal('total_price', 10, 2);
             $table->enum('payment_status', ['unpaid', 'paid', 'failed']);
             $table->decimal('security_deposit', 10, 2)->default(0);

@@ -89,11 +89,14 @@ Route::prefix('v1')->group(function () {
         Route::get('/rentals/{id}', [RentalController::class, 'show']);
         Route::get('/rentals/uuid/{uuid}', [RentalController::class, 'showByUuid']);
         Route::post('/rentals', [RentalController::class, 'store']);
+        Route::post('/rentals/uuid/{uuid}/confirm', [RentalController::class, 'confirm']);
 
         // Payment
         Route::get('/payments', [PaymentController::class, 'index']);
         Route::get('/payments/{id}', [PaymentController::class, 'show']);
         Route::get('/payments/uuid/{uuid}', [PaymentController::class, 'showByUuid']);
         Route::post('/payments', [PaymentController::class, 'store']);
+        Route::post('/payments/uuid/{uuid}/confirm', [PaymentController::class, 'confirmPayment']);
+        Route::post('/payments/uuid/{uuid}/reject', [PaymentController::class, 'rejectPayment']);
     });
 });
