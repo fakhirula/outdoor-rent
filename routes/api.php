@@ -22,6 +22,7 @@ Route::prefix('v1')->group(function () {
     Route::post('/register', [AuthController::class, 'register']);
     Route::post('/login', [AuthController::class, 'login']);
 
+    // Public endpoints - no auth required
     Route::get('/categories', [CategoryController::class, 'index']);
     
     Route::get('/brands', [BrandController::class, 'index']);
@@ -32,24 +33,19 @@ Route::prefix('v1')->group(function () {
     Route::get('/items/{id}', [ItemController::class, 'show']);
     Route::get('/items/uuid/{uuid}', [ItemController::class, 'showByUuid']);
 
-    Route::get('/bundles', [BundleController::class, 'index']);
-    Route::get('/bundles/{bundle}', [BundleController::class, 'show']);
-
-    Route::get('/reservations', [ReservationController::class, 'index']);
-    Route::get('/reservations/{reservation}', [ReservationController::class, 'show']);
-
-    Route::get('/inventory-movements', [InventoryMovementController::class, 'index']);
-    Route::get('/inventory-movements/{inventoryMovement}', [InventoryMovementController::class, 'show']);
-    Route::get('/inventory-movements/item-summary', [InventoryMovementController::class, 'itemSummary']);
-    Route::get('/inventory-movements/statistics', [InventoryMovementController::class, 'statistics']);
-
-    Route::get('/bank-accounts', [BankAccountController::class, 'index']);
-
+    // Protected endpoints - auth:sanctum required
     Route::middleware('auth:sanctum')->group(function () {
         Route::get('/me', [AuthController::class, 'me']);
         Route::post('/logout', [AuthController::class, 'logout']);
 
         Route::post('/coupons/check', [CouponController::class, 'check']);
+
+        // Coupons CRUD (Admin only)
+        Route::get('/coupons', [CouponController::class, 'index']);
+        Route::get('/coupons/{id}', [CouponController::class, 'show']);
+        Route::post('/coupons', [CouponController::class, 'store']);
+        Route::put('/coupons/{id}', [CouponController::class, 'update']);
+        Route::delete('/coupons/{id}', [CouponController::class, 'destroy']);
 
         // Brands (Admin only)
         Route::post('/brands', [BrandController::class, 'store']);
@@ -57,6 +53,8 @@ Route::prefix('v1')->group(function () {
         Route::delete('/brands/uuid/{uuid}', [BrandController::class, 'destroy']);
 
         // Bundles (Admin)
+        Route::get('/bundles', [BundleController::class, 'index']);
+        Route::get('/bundles/{bundle}', [BundleController::class, 'show']);
         Route::post('/bundles', [BundleController::class, 'store']);
         Route::put('/bundles/{bundle}', [BundleController::class, 'update']);
         Route::delete('/bundles/{bundle}', [BundleController::class, 'destroy']);
@@ -64,6 +62,8 @@ Route::prefix('v1')->group(function () {
         Route::delete('/bundles/{bundle}/items/{itemId}', [BundleController::class, 'removeItem']);
 
         // Reservations
+        Route::get('/reservations', [ReservationController::class, 'index']);
+        Route::get('/reservations/{reservation}', [ReservationController::class, 'show']);
         Route::post('/reservations', [ReservationController::class, 'store']);
         Route::put('/reservations/{reservation}', [ReservationController::class, 'update']);
         Route::delete('/reservations/{reservation}', [ReservationController::class, 'destroy']);
@@ -71,10 +71,18 @@ Route::prefix('v1')->group(function () {
         Route::post('/reservations/{reservation}/cancel', [ReservationController::class, 'cancel']);
 
         // Bank Accounts (Admin only)
+        Route::get('/bank-accounts', [BankAccountController::class, 'index']);
         Route::post('/bank-accounts', [BankAccountController::class, 'store']);
         Route::put('/bank-accounts/{bankAccount}', [BankAccountController::class, 'update']);
         Route::delete('/bank-accounts/{bankAccount}', [BankAccountController::class, 'destroy']);
         Route::post('/bank-accounts/{bankAccount}/toggle-status', [BankAccountController::class, 'toggleStatus']);
+
+        // Inventory Movements
+        Route::get('/inventory-movements', [InventoryMovementController::class, 'index']);
+        Route::get('/inventory-movements/{inventoryMovement}', [InventoryMovementController::class, 'show']);
+        Route::get('/inventory-movements/item-summary', [InventoryMovementController::class, 'itemSummary']);
+        Route::get('/inventory-movements/statistics', [InventoryMovementController::class, 'statistics']);
+        Route::post('/inventory-movements', [InventoryMovementController::class, 'store']);
 
         // Rental
         Route::get('/rentals', [RentalController::class, 'index']);

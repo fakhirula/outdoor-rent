@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Http\Controllers\Controller;
 use App\Models\Bundle;
 use App\Models\BundleItem;
 use App\Models\RentalBundle;

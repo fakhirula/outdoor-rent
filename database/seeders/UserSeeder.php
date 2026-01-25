@@ -17,7 +17,7 @@ class UserSeeder extends Seeder
     {
         DB::table('users')->insert([
             ['uuid' => Uuid::uuid7(), 'name' => 'Administrator', 'email' => 'admin@example.com', 'password' => Hash::make('password'), 'role' => 'admin', 'created_at' => now(), 'updated_at' => now()],
-            ['uuid' => Uuid::uuid7(), 'name' => 'Fakhirul Akmal', 'email' => 'user@example.com', 'password' => Hash::make('password'), 'role' => 'user', 'created_at' => now(), 'updated_at' => now()],
+            ['uuid' => Uuid::uuid7(), 'name' => 'Outdoor User', 'email' => 'user@example.com', 'password' => Hash::make('password'), 'role' => 'user', 'created_at' => now(), 'updated_at' => now()],
         ]);
     }
 }

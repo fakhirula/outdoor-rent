@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('bank_name');
             $table->string('account_number');
             $table->string('account_holder');
+            $table->string('logo')->nullable();
             $table->boolean('is_active')->default(true);
             $table->timestamps();
         });

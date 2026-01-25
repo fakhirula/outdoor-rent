@@ -16,7 +16,6 @@ class BundleSeeder extends Seeder
     {
         DB::table('bundles')->insert([
             [
-                'id' => 1,
                 'uuid' => Uuid::uuid7(),
                 'name' => 'Camping Starter Pack',
                 'description' => 'Paket tenda dan kompor untuk 2-4 orang.',
@@ -26,11 +25,37 @@ class BundleSeeder extends Seeder
                 'updated_at' => now(),
             ],
             [
-                'id' => 2,
                 'uuid' => Uuid::uuid7(),
                 'name' => 'Hiking Light Pack',
                 'description' => 'Carrier dan kompor ringan untuk pendakian singkat.',
                 'price_per_day' => 90000,
+                'status' => 'active',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'uuid' => Uuid::uuid7(),
+                'name' => 'Family Camping Pack',
+                'description' => 'Tenda besar, matras, dan perlengkapan untuk keluarga.',
+                'price_per_day' => 180000,
+                'status' => 'active',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'uuid' => Uuid::uuid7(),
+                'name' => 'Cooking Essentials Pack',
+                'description' => 'Kompor, panci, dan alat makan untuk camping.',
+                'price_per_day' => 75000,
+                'status' => 'active',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'uuid' => Uuid::uuid7(),
+                'name' => 'Overnight Hiking Pack',
+                'description' => 'Tas carrier, sleeping bag, dan headlamp.',
+                'price_per_day' => 140000,
                 'status' => 'active',
                 'created_at' => now(),
                 'updated_at' => now(),

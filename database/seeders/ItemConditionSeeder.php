@@ -5,6 +5,8 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Ramsey\Uuid\Uuid;
+use App\Models\Rental;
+use App\Models\Item;
 
 class ItemConditionSeeder extends Seeder
 {
@@ -37,10 +39,27 @@ class ItemConditionSeeder extends Seeder
             ],
         ];
 
-        foreach ($conditions as $condition) {
+        // Map rental codes to IDs to avoid brittle numeric references
+        $rentalMap = Rental::whereIn('rental_code', ['RENT001','RENT002','RENT003'])
+            ->get()
+            ->keyBy('rental_code');
+        $itemMap = Item::whereIn('name', [
+            'Tenda Dome 4 Orang Eiger',
+            'Tenda Ultralight 2P Consina',
+            'Tenda Family 6P The North Face',
+        ])->get()->keyBy('name');
+
+        $pairs = [
+            ['rental' => 'RENT001', 'item' => 'Tenda Dome 4 Orang Eiger'],
+            ['rental' => 'RENT002', 'item' => 'Tenda Ultralight 2P Consina'],
+            ['rental' => 'RENT003', 'item' => 'Tenda Family 6P The North Face'],
+        ];
+
+        foreach ($pairs as $idx => $pair) {
+            $condition = $conditions[$idx];
             DB::table('rental_items')
-                ->where('rental_id', $condition['rental_id'])
-                ->where('item_id', $condition['item_id'])
+                ->where('rental_id', $rentalMap[$pair['rental']]->id)
+                ->where('item_id', $itemMap[$pair['item']]->id)
                 ->update([
                     'condition_out' => $condition['condition_out'],
                     'condition_in' => $condition['condition_in'],
