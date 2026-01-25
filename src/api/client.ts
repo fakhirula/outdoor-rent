@@ -137,6 +137,7 @@ export interface Rental {
   user_id: number;
   rental_date: string;
   return_due_date: string;
+  return_actual_date?: string;
   total_price: number;
   discount_total: number;
   grand_total: number;
@@ -144,6 +145,8 @@ export interface Rental {
   payment_status: string;
   deposit_status: string;
   notes?: string;
+  created_at?: string;
+  updated_at?: string;
   rentalItems?: RentalItem[];
   rentalCoupons?: RentalCoupon[];
 }
@@ -158,7 +161,9 @@ export interface Payment {
   payment_reference?: string | null;
   proof_of_payment?: string | null;
   status: string;
+  paid_at?: string;
   created_at?: string;
+  updated_at?: string;
   bank_account?: BankAccount | null;
 }
 

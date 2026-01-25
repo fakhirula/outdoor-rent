@@ -1,0 +1,9 @@
+{
+  "buildCommand": "bun run build",
+  "outputDirectory": "dist",
+  "installCommand": "bun install",
+  "framework": "react",
+  "environmentVariables": {
+    "BUN_PUBLIC_API_BASE_URL": "@api-url"
+  }
+}

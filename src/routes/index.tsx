@@ -16,6 +16,7 @@ import RentalsList from '../pages/Rentals/List';
 import RentalDetail from '../pages/Rentals/Detail';
 import Produk from '../pages/Produk';
 import UserDashboard from '../pages/UserDashboard';
+import History from '../pages/History';
 
 // Admin pages
 import { AdminDashboard } from '../pages/Admin/Dashboard';
@@ -44,7 +45,7 @@ export const publicRoutes: RouteObject[] = [
   { path: '/login', element: <Login /> },
   { path: '/rentals', element: <RentalsList /> },
   { path: '/rentals/:uuid', element: <RentalDetail /> },
-  { path: '/user/riwayat', element: <UserDashboard /> },
+  { path: '/user/riwayat', element: <History /> },
 ];
 
 export const adminRoutes: RouteObject[] = [
