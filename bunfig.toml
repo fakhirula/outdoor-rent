@@ -1,2 +1,6 @@
+[serve]
+root = "src"
+port = 3000
+
 [serve.static]
 env = "BUN_PUBLIC_*"

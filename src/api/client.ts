@@ -158,13 +158,15 @@ export interface Payment {
   payment_reference?: string | null;
   proof_of_payment?: string | null;
   status: string;
+  created_at?: string;
+  bank_account?: BankAccount | null;
 }
 
 export type LoginResponse = {
   success: boolean;
   message: string;
   token: string;
-  user: { id: number; uuid?: string; name: string; email: string };
+  user: { id: number; uuid?: string; name: string; email: string; role?: string };
 };
 
 export class ApiClient {
@@ -282,9 +284,16 @@ export class ApiClient {
     if (payload.payment_reference) form.set('payment_reference', payload.payment_reference);
     if (payload.proof_of_payment) form.set('proof_of_payment', payload.proof_of_payment);
 
+    const headers: HeadersInit = {
+      'Accept': 'application/json',
+    };
+    if (this.token) {
+      headers['Authorization'] = `Bearer ${this.token}`;
+    }
+
     const res = await fetch(`${this.baseUrl}/payments`, {
       method: 'POST',
-      headers: this.headers(),
+      headers,
       body: form,
     });
     if (!res.ok) throw new Error(`Create payment failed: ${res.status}`);
@@ -316,6 +325,12 @@ export class ApiClient {
   async getPayments(): Promise<{ success: boolean; data: Payment[] }>{
     const res = await fetch(`${this.baseUrl}/payments`, { headers: this.headers() });
     if (!res.ok) throw new Error(`Fetch payments failed: ${res.status}`);
+    return res.json();
+  }
+
+  async getPaymentByUuid(uuid: string): Promise<{ success: boolean; data: Payment }>{
+    const res = await fetch(`${this.baseUrl}/payments/uuid/${uuid}`, { headers: this.headers() });
+    if (!res.ok) throw new Error(`Fetch payment failed: ${res.status}`);
     return res.json();
   }
 

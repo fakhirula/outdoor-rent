@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import type { ApiClient, Item } from "../api";
-import { getApiBaseUrl } from "../lib/env";
+import type { ApiClient, Item } from '../api';
+import { getApiBaseUrl } from '../hooks';
+import { formatPrice } from '../lib/utils';
 
 export function Catalog({ client, onSelect }: { client: ApiClient; onSelect: (item: Item) => void }) {
   const [items, setItems] = useState<Item[]>([]);
@@ -100,7 +101,7 @@ export function Catalog({ client, onSelect }: { client: ApiClient; onSelect: (it
                 <div>
                   <p className="text-xs text-gray-500 mb-1">Per day</p>
                   <p className="text-2xl font-bold text-gray-900">
-                    Rp {(item.rental_price_per_day / 1000).toFixed(0)}K
+                    {formatPrice(item.rental_price_per_day)}
                   </p>
                 </div>
                 <p className="text-xs text-gray-500 text-right">

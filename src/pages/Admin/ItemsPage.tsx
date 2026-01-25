@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
-import { AdminLayout } from "./AdminLayout";
-import type { Item, Category, Brand } from "../../api";
-import { useAuth } from "../../lib/auth";
+import type { Item, Category, Brand } from '../../api';
+import { useAuth } from '../../hooks/useAuth';
 import { Table, type Column } from "../../components/Table";
-import { StatsCard } from "../../components/StatsCard";
 
 interface ItemFormData {
   name: string;
@@ -202,15 +200,14 @@ export function AdminItemsPage() {
   };
 
   return (
-    <AdminLayout>
-      <div className="space-y-6">
+    <div className="space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold">📦 Items</h1>
+            <h1 className="text-3xl font-bold">Items</h1>
             <p className="text-base-content/70 mt-1">Kelola semua item perlengkapan outdoor</p>
           </div>
           <button onClick={openCreateModal} className="btn btn-primary">
-            ➕ Tambah Item
+            Tambah Item
           </button>
         </div>
 
@@ -223,7 +220,6 @@ export function AdminItemsPage() {
                   <p className="text-xs text-base-content/60">Total Items</p>
                   <p className="text-2xl font-bold">{stats.total}</p>
                 </div>
-                <span className="text-2xl">📦</span>
               </div>
             </div>
           </div>
@@ -234,7 +230,6 @@ export function AdminItemsPage() {
                   <p className="text-xs text-base-content/60">Tersedia</p>
                   <p className="text-2xl font-bold text-success">{stats.available}</p>
                 </div>
-                <span className="text-2xl">✅</span>
               </div>
             </div>
           </div>
@@ -245,7 +240,6 @@ export function AdminItemsPage() {
                   <p className="text-xs text-base-content/60">Dirental</p>
                   <p className="text-2xl font-bold text-warning">{stats.rented}</p>
                 </div>
-                <span className="text-2xl">🔄</span>
               </div>
             </div>
           </div>
@@ -256,7 +250,6 @@ export function AdminItemsPage() {
                   <p className="text-xs text-base-content/60">Tidak Tersedia</p>
                   <p className="text-2xl font-bold text-error">{stats.unavailable}</p>
                 </div>
-                <span className="text-2xl">❌</span>
               </div>
             </div>
           </div>
@@ -283,18 +276,22 @@ export function AdminItemsPage() {
                       e.stopPropagation();
                       openEditModal(row);
                     }}
-                    className="btn btn-sm btn-ghost"
+                    className="btn btn-sm btn-ghost text-black"
                   >
-                    ✏️
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                    </svg>
                   </button>
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
                       handleDelete(row);
                     }}
-                    className="btn btn-sm btn-ghost text-error"
+                    className="btn btn-sm btn-ghost text-black"
                   >
-                    🗑️
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
                   </button>
                 </div>
               )}
@@ -307,7 +304,7 @@ export function AdminItemsPage() {
           <div className="modal modal-open">
             <div className="modal-box max-w-2xl">
               <h3 className="font-bold text-xl mb-4">
-                {editingItem ? "✏️ Edit Item" : "➕ Tambah Item Baru"}
+                {editingItem ? "Edit Item" : "Tambah Item Baru"}
               </h3>
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="form-control">
@@ -436,6 +433,5 @@ export function AdminItemsPage() {
           </div>
         )}
       </div>
-    </AdminLayout>
   );
 }

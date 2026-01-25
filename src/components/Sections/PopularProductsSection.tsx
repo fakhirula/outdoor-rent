@@ -1,5 +1,6 @@
 import { Container } from "../Common/Container";
 import { Card } from "../Common/Card";
+import { formatPrice } from "../../lib/utils";
 
 const popularProducts = [
   {
@@ -81,7 +82,7 @@ export function PopularProductsSection() {
                 {/* Price and Button */}
                 <div className="flex items-center justify-between pt-3 border-t border-gray-200">
                   <p className="text-2xl font-bold text-gray-900">
-                    Rp {(product.price / 1000).toFixed(0)}K
+                    {formatPrice(product.price)}
                   </p>
                   <button className="btn btn-primary rounded-none">
                     Add

@@ -3,32 +3,26 @@ import { Card } from "../components/Common/Card";
 
 const benefits = [
   {
-    icon: "◆",
     title: "Pembersihan Profesional",
     description: "Teknologi pembersihan terkini dengan hasil yang memuaskan",
   },
   {
-    icon: "⬢",
     title: "Pengerjaan Cepat",
     description: "Layanan express 24 jam untuk kebutuhan mendesak Anda",
   },
   {
-    icon: "⬛",
     title: "Perlindungan Barang",
     description: "Asuransi lengkap untuk setiap item yang dicuci",
   },
   {
-    icon: "▣",
     title: "Ramah Lingkungan",
     description: "Menggunakan detergen eco-friendly yang aman untuk lingkungan",
   },
   {
-    icon: "▤",
     title: "Antar Jemput Gratis",
     description: "Layanan gratis untuk area Depok dan sekitarnya",
   },
   {
-    icon: "✦",
     title: "Harga Kompetitif",
     description: "Harga terbaik dengan kualitas yang tidak tertandingi",
   },
@@ -69,7 +63,6 @@ export default function LaundryPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {benefits.map((benefit, index) => (
               <Card key={index} className="p-8 text-center">
-                <div className="text-5xl mb-4">{benefit.icon}</div>
                 <h3 className="text-xl font-bold text-gray-900 mb-3">{benefit.title}</h3>
                 <p className="text-gray-600">{benefit.description}</p>
               </Card>

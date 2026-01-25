@@ -1,14 +1,14 @@
 import { Container } from "../Common/Container";
 
 const brands = [
-  { name: "Coleman", logo: "🏕️" },
-  { name: "The North Face", logo: "⛰️" },
-  { name: "Decathlon", logo: "🎒" },
-  { name: "Osprey", logo: "🧗" },
-  { name: "Salomon", logo: "👟" },
-  { name: "Arc'teryx", logo: "🪂" },
-  { name: "Patagonia", logo: "🏔️" },
-  { name: "MSR", logo: "⛺" },
+  { name: "Coleman" },
+  { name: "The North Face" },
+  { name: "Decathlon" },
+  { name: "Osprey" },
+  { name: "Salomon" },
+  { name: "Arc'teryx" },
+  { name: "Patagonia" },
+  { name: "MSR" },
 ];
 
 export function BrandsSection() {
@@ -28,10 +28,7 @@ export function BrandsSection() {
               key={index}
               className="bg-white border border-gray-200 rounded-xl p-8 flex flex-col items-center justify-center hover:shadow-lg transition-all cursor-pointer group"
             >
-              <div className="text-6xl mb-4 group-hover:scale-110 transition-transform">
-                {brand.logo}
-              </div>
-              <p className="font-semibold text-gray-900 text-center">{brand.name}</p>
+              <p className="font-semibold text-gray-900 text-center text-xl group-hover:scale-105 transition-transform">{brand.name}</p>
             </div>
           ))}
         </div>

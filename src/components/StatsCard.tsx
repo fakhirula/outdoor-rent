@@ -1,8 +1,6 @@
 interface StatsCardProps {
   label: string;
   value: string | number;
-  icon: string;
-  color?: string;
   trend?: {
     value: number;
     isPositive: boolean;
@@ -10,7 +8,7 @@ interface StatsCardProps {
   className?: string;
 }
 
-export function StatsCard({ label, value, icon, color = "bg-primary", trend, className = "" }: StatsCardProps) {
+export function StatsCard({ label, value, trend, className = "" }: StatsCardProps) {
   return (
     <div className={`card bg-base-100 shadow-lg border border-base-300 hover:shadow-xl transition-shadow ${className}`}>
       <div className="card-body p-6">
@@ -25,9 +23,6 @@ export function StatsCard({ label, value, icon, color = "bg-primary", trend, cla
                 <span className="text-base-content/50">vs bulan lalu</span>
               </div>
             )}
-          </div>
-          <div className={`w-16 h-16 rounded-xl ${color} flex items-center justify-center text-3xl shadow-lg`}>
-            {icon}
           </div>
         </div>
       </div>

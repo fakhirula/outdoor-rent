@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { ApiClient, type Bundle, type BundleItem, type Item } from '../../api';
-
-const api = new ApiClient(import.meta.env.BUN_PUBLIC_API_BASE_URL || 'http://localhost:8000/api/v1');
+import { useAuth } from '../../hooks';
+import type { Bundle, BundleItem, Item } from '../../api';
 
 export default function BundlesPage() {
+  const { client } = useAuth();
   const [bundles, setBundles] = useState<Bundle[]>([]);
   const [items, setItems] = useState<Item[]>([]);
   const [loading, setLoading] = useState(true);
@@ -24,8 +24,6 @@ export default function BundlesPage() {
   ]);
 
   useEffect(() => {
-    const token = localStorage.getItem('token');
-    if (token) api.setToken(token);
     loadBundles();
     loadItems();
   }, []);
@@ -33,7 +31,7 @@ export default function BundlesPage() {
   const loadBundles = async () => {
     try {
       setLoading(true);
-      const res = await api.getBundles();
+      const res = await client.getBundles();
       setBundles(res.data);
     } catch (error) {
       console.error('Failed to load bundles:', error);
@@ -44,7 +42,7 @@ export default function BundlesPage() {
 
   const loadItems = async () => {
     try {
-      const res = await api.getItems();
+      const res = await client.getItems();
       setItems(res.data);
     } catch (error) {
       console.error('Failed to load items:', error);
@@ -62,9 +60,9 @@ export default function BundlesPage() {
       };
 
       if (editingBundle) {
-        await api.updateBundle(editingBundle.uuid, payload);
+        await client.updateBundle(editingBundle.uuid, payload);
       } else {
-        await api.createBundle(payload);
+        await client.createBundle(payload);
       }
 
       setShowModal(false);
@@ -80,7 +78,7 @@ export default function BundlesPage() {
     if (!confirm('Yakin ingin menghapus bundle ini?')) return;
     
     try {
-      await api.deleteBundle(uuid);
+      await client.deleteBundle(uuid);
       loadBundles();
     } catch (error) {
       console.error('Failed to delete bundle:', error);
@@ -94,7 +92,7 @@ export default function BundlesPage() {
 
     try {
       const validItems = itemsFormData.filter(item => item.item_uuid && item.quantity > 0);
-      await api.addItemsToBundle(selectedBundle.uuid, validItems);
+      await client.addItemsToBundle(selectedBundle.uuid, validItems);
       setShowItemsModal(false);
       setItemsFormData([{ item_uuid: '', quantity: 1 }]);
       loadBundles();
@@ -109,7 +107,7 @@ export default function BundlesPage() {
     if (!confirm('Yakin ingin menghapus item dari bundle?')) return;
 
     try {
-      await api.removeItemFromBundle(bundleUuid, itemId);
+      await client.removeItemFromBundle(bundleUuid, itemId);
       loadBundles();
     } catch (error) {
       console.error('Failed to remove item:', error);

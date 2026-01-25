@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { ApiClient, type BankAccount } from '../../api';
-
-const api = new ApiClient(import.meta.env.BUN_PUBLIC_API_BASE_URL || 'http://localhost:8000/api/v1');
+import { useAuth } from '../../hooks';
+import type { BankAccount } from '../../api';
 
 export default function BankAccountsPage() {
+  const { client } = useAuth();
   const [bankAccounts, setBankAccounts] = useState<BankAccount[]>([]);
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
@@ -17,15 +17,13 @@ export default function BankAccountsPage() {
   });
 
   useEffect(() => {
-    const token = localStorage.getItem('token');
-    if (token) api.setToken(token);
     loadBankAccounts();
   }, []);
 
   const loadBankAccounts = async () => {
     try {
       setLoading(true);
-      const res = await api.getBankAccounts();
+      const res = await client.getBankAccounts();
       setBankAccounts(res.data);
     } catch (error) {
       console.error('Failed to load bank accounts:', error);
@@ -38,9 +36,9 @@ export default function BankAccountsPage() {
     e.preventDefault();
     try {
       if (editingAccount) {
-        await api.updateBankAccount(editingAccount.uuid, formData);
+        await client.updateBankAccount(editingAccount.uuid, formData);
       } else {
-        await api.createBankAccount(formData);
+        await client.createBankAccount(formData);
       }
 
       setShowModal(false);
@@ -56,7 +54,7 @@ export default function BankAccountsPage() {
     if (!confirm('Yakin ingin menghapus akun bank ini?')) return;
     
     try {
-      await api.deleteBankAccount(uuid);
+      await client.deleteBankAccount(uuid);
       loadBankAccounts();
     } catch (error) {
       console.error('Failed to delete bank account:', error);
@@ -66,7 +64,7 @@ export default function BankAccountsPage() {
 
   const handleToggleStatus = async (account: BankAccount) => {
     try {
-      await api.updateBankAccount(account.uuid, {
+      await client.updateBankAccount(account.uuid, {
         ...account,
         is_active: !account.is_active,
       });

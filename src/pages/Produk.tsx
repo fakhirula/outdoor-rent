@@ -3,14 +3,12 @@ import { Link } from "react-router-dom";
 const options = [
   {
     title: "Sewa Perlengkapan",
-    description: "Pilih opsi sewa untuk kebutuhan perjalanan singkat dengan harga terjangkau.",
     cta: "Lihat produk sewa",
     to: "/rental?mode=sewa",
     accent: "bg-black text-white",
   },
   {
     title: "Beli Perlengkapan",
-    description: "Cari perlengkapan baru untuk koleksi Anda dengan pilihan produk lengkap.",
     cta: "Lihat produk beli",
     to: "/rental?mode=beli",
     accent: "bg-white text-black border border-black",
@@ -33,7 +31,6 @@ export default function Produk() {
               <div className="p-6 flex flex-col h-full">
                 <div className="flex-1">
                   <h2 className="text-2xl font-semibold text-gray-900 mb-2">{option.title}</h2>
-                  <p className="text-gray-600">{option.description}</p>
                 </div>
                 <div className="mt-6">
                   <Link className={`btn rounded-none w-full ${option.accent}`} to={option.to}>

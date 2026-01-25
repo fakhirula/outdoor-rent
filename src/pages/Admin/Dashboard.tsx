@@ -1,9 +1,6 @@
-import { AdminLayout } from "./AdminLayout";
-import { useAuth } from "../../lib/auth";
+import { useAuth } from '../../hooks/useAuth';
 import { useEffect, useState } from "react";
-import type { Item, Rental, Payment, Category, Reservation, InventoryMovement, Brand } from "../../api";
-import { ApiClient, loadToken } from "../../api";
-import { getApiBaseUrl } from "../../lib/env";
+import type { Item, Rental, Payment, Category, Reservation, InventoryMovement, Brand } from '../../api';
 import { StatsCard } from "../../components/StatsCard";
 import { BarChart } from "../../components/Charts/BarChart";
 import { Table, type Column } from "../../components/Table";
@@ -34,7 +31,7 @@ interface RecentActivity {
 }
 
 export function AdminDashboard() {
-  const { user } = useAuth();
+  const { user, client } = useAuth();
   const [stats, setStats] = useState<DashboardStats>({
     totalItems: 0,
     totalRentals: 0,
@@ -59,8 +56,6 @@ export function AdminDashboard() {
   useEffect(() => {
     const fetchDashboardData = async () => {
       try {
-        const client = new ApiClient(getApiBaseUrl(), loadToken());
-        
         // Fetch all data in parallel
         const [itemsRes, rentalsRes, paymentsRes, categoriesRes, brandsRes, reservationsRes] = await Promise.all([
           client.getItems(),
@@ -259,14 +254,13 @@ export function AdminDashboard() {
   ];
 
   return (
-    <AdminLayout>
-      <div className="space-y-6">
+    <div className="space-y-6">
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-4xl font-bold mb-2">Dashboard Overview</h1>
             <p className="text-base-content/70">Selamat datang kembali! Berikut ringkasan bisnis Anda.</p>
-            {user && <p className="text-sm text-base-content/60 mt-2">👤 {user.name} ({user.email})</p>}
+            {user && <p className="text-sm text-base-content/60 mt-2">{user.name} ({user.email})</p>}
           </div>
           <div className="text-right text-sm text-base-content/60">
             <p>{new Date().toLocaleDateString("id-ID", { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
@@ -287,27 +281,19 @@ export function AdminDashboard() {
               <StatsCard
                 label="Total Items"
                 value={stats.totalItems}
-                icon="📦"
-                color="bg-gradient-to-br from-blue-500 to-blue-600"
               />
               <StatsCard
                 label="Active Rentals"
                 value={stats.activeRentals}
-                icon="🔄"
-                color="bg-gradient-to-br from-green-500 to-green-600"
               />
               <StatsCard
                 label="Total Revenue"
                 value={`Rp ${(stats.revenueTotal / 1000000).toFixed(1)}M`}
-                icon="💰"
-                color="bg-gradient-to-br from-emerald-500 to-emerald-600"
                 trend={{ value: stats.revenueTrend, isPositive: true }}
               />
               <StatsCard
                 label="Pending Payments"
                 value={stats.pendingPayments}
-                icon="⏳"
-                color="bg-gradient-to-br from-orange-500 to-orange-600"
               />
             </div>
 
@@ -320,7 +306,6 @@ export function AdminDashboard() {
                       <p className="text-xs text-base-content/60">Total Rentals</p>
                       <p className="text-2xl font-bold">{stats.totalRentals}</p>
                     </div>
-                    <span className="text-2xl">📋</span>
                   </div>
                 </div>
               </div>
@@ -331,7 +316,6 @@ export function AdminDashboard() {
                       <p className="text-xs text-base-content/60">Kategori</p>
                       <p className="text-2xl font-bold">{stats.totalCategories}</p>
                     </div>
-                    <span className="text-2xl">🏷️</span>
                   </div>
                 </div>
               </div>
@@ -342,7 +326,6 @@ export function AdminDashboard() {
                       <p className="text-xs text-base-content/60">Brand</p>
                       <p className="text-2xl font-bold">{stats.totalBrands}</p>
                     </div>
-                    <span className="text-2xl">🔖</span>
                   </div>
                 </div>
               </div>
@@ -353,7 +336,6 @@ export function AdminDashboard() {
                       <p className="text-xs text-base-content/60">Reservasi</p>
                       <p className="text-2xl font-bold">{stats.totalReservations}</p>
                     </div>
-                    <span className="text-2xl">📅</span>
                   </div>
                 </div>
               </div>
@@ -364,7 +346,6 @@ export function AdminDashboard() {
                       <p className="text-xs text-base-content/60">Items Tersedia</p>
                       <p className="text-2xl font-bold">{stats.itemsAvailable}</p>
                     </div>
-                    <span className="text-2xl">✅</span>
                   </div>
                 </div>
               </div>
@@ -374,13 +355,13 @@ export function AdminDashboard() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {topItems.length > 0 && (
                 <BarChart
-                  title="🔥 Top Items Paling Sering Dirental"
+                  title="Top Items Paling Sering Dirental"
                   data={topItems}
                 />
               )}
               {categoryStats.length > 0 && (
                 <BarChart
-                  title="📊 Distribusi Items per Kategori"
+                  title="Distribusi Items per Kategori"
                   data={categoryStats}
                 />
               )}
@@ -390,7 +371,7 @@ export function AdminDashboard() {
             {recentRentals.length > 0 && (
               <div className="card bg-base-100 shadow-lg border border-base-300">
                 <div className="card-body">
-                  <h2 className="card-title text-xl mb-4">📋 Rental Terbaru</h2>
+                  <h2 className="card-title text-xl mb-4">Rental Terbaru</h2>
                   <Table
                     data={recentRentals}
                     columns={rentalColumns}
@@ -406,7 +387,7 @@ export function AdminDashboard() {
             {recentRentals.length > 0 && (
               <div className="card bg-base-100 shadow-lg border border-base-300">
                 <div className="card-body">
-                  <h2 className="card-title text-xl mb-4">📋 Rental Terbaru</h2>
+                  <h2 className="card-title text-xl mb-4">Rental Terbaru</h2>
                   <Table
                     data={recentRentals}
                     columns={rentalColumns}
@@ -423,7 +404,7 @@ export function AdminDashboard() {
               {/* Recent Activities */}
               <div className="card bg-base-100 shadow-lg border border-base-300">
                 <div className="card-body">
-                  <h2 className="card-title text-xl mb-4">⚡ Aktivitas Terbaru</h2>
+                  <h2 className="card-title text-xl mb-4">Aktivitas Terbaru</h2>
                   {activities.length > 0 ? (
                     <div className="space-y-3">
                       {activities.map((activity) => (
@@ -438,7 +419,7 @@ export function AdminDashboard() {
                               activity.type === "reservation" ? "bg-yellow-100 text-yellow-700" :
                               "bg-blue-100 text-blue-700"
                             }`}>
-                              {activity.type === "rental" ? "📋" : activity.type === "payment" ? "💳" : activity.type === "reservation" ? "📅" : "📦"}
+                              {activity.type === "rental" ? "R" : activity.type === "payment" ? "P" : activity.type === "reservation" ? "RS" : "I"}
                             </div>
                             <div>
                               <p className="font-semibold text-base">{activity.title}</p>
@@ -473,34 +454,30 @@ export function AdminDashboard() {
               {/* Quick Actions */}
               <div className="card bg-base-100 shadow-lg border border-base-300">
                 <div className="card-body">
-                  <h2 className="card-title text-xl mb-4">🚀 Aksi Cepat</h2>
+                  <h2 className="card-title text-xl mb-4">Aksi Cepat</h2>
                   <div className="grid grid-cols-2 gap-3">
                     <button 
                       className="btn btn-lg btn-outline border-2 hover:bg-blue-500 hover:text-white hover:border-blue-500 flex-col h-auto py-4"
                       onClick={() => window.location.href = "/dashboard/items"}
                     >
-                      <span className="text-3xl mb-1">📦</span>
                       <span>Kelola Items</span>
                     </button>
                     <button 
                       className="btn btn-lg btn-outline border-2 hover:bg-green-500 hover:text-white hover:border-green-500 flex-col h-auto py-4"
                       onClick={() => window.location.href = "/dashboard/rentals"}
                     >
-                      <span className="text-3xl mb-1">📋</span>
                       <span>Lihat Rentals</span>
                     </button>
                     <button 
                       className="btn btn-lg btn-outline border-2 hover:bg-purple-500 hover:text-white hover:border-purple-500 flex-col h-auto py-4"
                       onClick={() => window.location.href = "/dashboard/payments"}
                     >
-                      <span className="text-3xl mb-1">💳</span>
                       <span>Payments</span>
                     </button>
                     <button 
                       className="btn btn-lg btn-outline border-2 hover:bg-orange-500 hover:text-white hover:border-orange-500 flex-col h-auto py-4"
                       onClick={() => window.location.href = "/"}
                     >
-                      <span className="text-3xl mb-1">🏠</span>
                       <span>Ke Beranda</span>
                     </button>
                   </div>
@@ -510,6 +487,5 @@ export function AdminDashboard() {
           </>
         )}
       </div>
-    </AdminLayout>
   );
 }

@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { ApiClient, type InventoryMovement } from '../../api';
-
-const api = new ApiClient(import.meta.env.BUN_PUBLIC_API_BASE_URL || 'http://localhost:8000/api/v1');
+import { useAuth } from '../../hooks';
+import type { InventoryMovement } from '../../api';
 
 interface InventoryStatistics {
   total_movements: number;
@@ -11,6 +10,7 @@ interface InventoryStatistics {
 }
 
 export default function InventoryMovementsPage() {
+  const { client } = useAuth();
   const [movements, setMovements] = useState<InventoryMovement[]>([]);
   const [statistics, setStatistics] = useState<InventoryStatistics | null>(null);
   const [loading, setLoading] = useState(true);
@@ -18,8 +18,6 @@ export default function InventoryMovementsPage() {
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
 
   useEffect(() => {
-    const token = localStorage.getItem('token');
-    if (token) api.setToken(token);
     loadData();
   }, []);
 
@@ -27,7 +25,7 @@ export default function InventoryMovementsPage() {
     try {
       setLoading(true);
       const [movementsRes] = await Promise.all([
-        api.getInventoryMovements(),
+        client.getInventoryMovements(),
       ]);
       setMovements(movementsRes.data);
     } catch (error) {

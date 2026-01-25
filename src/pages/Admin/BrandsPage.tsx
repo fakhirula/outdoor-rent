@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react";
-import { AdminLayout } from "./AdminLayout";
-import type { Brand } from "../../api";
-import { ApiClient, loadToken } from "../../api";
-import { getApiBaseUrl } from "../../lib/env";
+import { useAuth } from '../../hooks';
+import type { Brand } from '../../api';
 import { Table, type Column } from "../../components/Table";
 
 export function AdminBrandsPage() {
+  const { client } = useAuth();
   const [brands, setBrands] = useState<Brand[]>([]);
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
@@ -17,8 +16,6 @@ export function AdminBrandsPage() {
     website: "",
     is_active: true,
   });
-
-  const client = new ApiClient(getApiBaseUrl(), loadToken());
 
   const fetchBrands = async () => {
     try {
@@ -115,7 +112,7 @@ export function AdminBrandsPage() {
             <img src={row.logo} alt={row.name} className="w-10 h-10 object-contain rounded" />
           ) : (
             <div className="w-10 h-10 bg-base-200 rounded flex items-center justify-center text-xl">
-              🏷️
+              {row.name ? row.name.charAt(0).toUpperCase() : "B"}
             </div>
           )}
           <div>
@@ -128,7 +125,7 @@ export function AdminBrandsPage() {
                 className="text-xs text-primary hover:underline"
                 onClick={(e) => e.stopPropagation()}
               >
-                🔗 {new URL(row.website).hostname}
+                {new URL(row.website).hostname}
               </a>
             )}
           </div>
@@ -170,15 +167,14 @@ export function AdminBrandsPage() {
   };
 
   return (
-    <AdminLayout>
-      <div className="space-y-6">
+    <div className="space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold">🏷️ Brand</h1>
+            <h1 className="text-3xl font-bold">Brand</h1>
             <p className="text-base-content/70 mt-1">Kelola brand/merk produk outdoor</p>
           </div>
           <button onClick={openCreateModal} className="btn btn-primary">
-            ➕ Tambah Brand
+            Tambah Brand
           </button>
         </div>
 
@@ -191,7 +187,6 @@ export function AdminBrandsPage() {
                   <p className="text-xs text-base-content/60">Total Brand</p>
                   <p className="text-2xl font-bold">{stats.total}</p>
                 </div>
-                <span className="text-2xl">🏷️</span>
               </div>
             </div>
           </div>
@@ -202,7 +197,6 @@ export function AdminBrandsPage() {
                   <p className="text-xs text-base-content/60">Aktif</p>
                   <p className="text-2xl font-bold text-success">{stats.active}</p>
                 </div>
-                <span className="text-2xl">✅</span>
               </div>
             </div>
           </div>
@@ -213,7 +207,6 @@ export function AdminBrandsPage() {
                   <p className="text-xs text-base-content/60">Nonaktif</p>
                   <p className="text-2xl font-bold text-error">{stats.inactive}</p>
                 </div>
-                <span className="text-2xl">❌</span>
               </div>
             </div>
           </div>
@@ -237,18 +230,22 @@ export function AdminBrandsPage() {
                       e.stopPropagation();
                       openEditModal(row);
                     }}
-                    className="btn btn-sm btn-ghost"
+                    className="btn btn-sm btn-ghost text-black"
                   >
-                    ✏️
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                    </svg>
                   </button>
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
                       handleDelete(row);
                     }}
-                    className="btn btn-sm btn-ghost text-error"
+                    className="btn btn-sm btn-ghost text-black"
                   >
-                    🗑️
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
                   </button>
                 </div>
               )}
@@ -261,7 +258,7 @@ export function AdminBrandsPage() {
           <div className="modal modal-open">
             <div className="modal-box max-w-2xl">
               <h3 className="font-bold text-lg mb-4">
-                {editingBrand ? "✏️ Edit Brand" : "➕ Tambah Brand"}
+                {editingBrand ? "Edit Brand" : "Tambah Brand"}
               </h3>
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="form-control">
@@ -348,6 +345,5 @@ export function AdminBrandsPage() {
           </div>
         )}
       </div>
-    </AdminLayout>
   );
 }

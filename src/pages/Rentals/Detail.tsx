@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { useAuth } from "../../lib/auth";
-import type { Rental } from "../../api";
+import { useAuth } from '../../hooks/useAuth';
+import type { Rental } from '../../api';
 import { PaymentPanel } from "../../components/BookingPanel";
 
 export default function RentalDetail() {

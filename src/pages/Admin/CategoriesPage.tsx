@@ -1,18 +1,15 @@
 import { useEffect, useState } from "react";
-import { AdminLayout } from "./AdminLayout";
-import type { Category } from "../../api";
-import { ApiClient, loadToken } from "../../api";
-import { getApiBaseUrl } from "../../lib/env";
+import { useAuth } from '../../hooks';
+import type { Category } from '../../api';
 import { Table, type Column } from "../../components/Table";
 
 export function AdminCategoriesPage() {
+  const { client } = useAuth();
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
   const [editingCategory, setEditingCategory] = useState<Category | null>(null);
   const [formData, setFormData] = useState({ name: "", description: "" });
-
-  const client = new ApiClient(getApiBaseUrl(), loadToken());
 
   const fetchCategories = async () => {
     try {
@@ -84,15 +81,14 @@ export function AdminCategoriesPage() {
   ];
 
   return (
-    <AdminLayout>
-      <div className="space-y-6">
+    <div className="space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold">🏷️ Kategori</h1>
+            <h1 className="text-3xl font-bold">Kategori</h1>
             <p className="text-base-content/70 mt-1">Kelola kategori produk rental</p>
           </div>
           <button onClick={openCreateModal} className="btn btn-primary">
-            ➕ Tambah Kategori
+            Tambah Kategori
           </button>
         </div>
 
@@ -110,15 +106,19 @@ export function AdminCategoriesPage() {
                 <div className="flex gap-2">
                   <button
                     onClick={() => openEditModal(row)}
-                    className="btn btn-sm btn-ghost"
+                    className="btn btn-sm btn-ghost text-black"
                   >
-                    ✏️
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                    </svg>
                   </button>
                   <button
                     onClick={() => handleDelete(row)}
-                    className="btn btn-sm btn-ghost text-error"
+                    className="btn btn-sm btn-ghost text-black"
                   >
-                    🗑️
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
                   </button>
                 </div>
               )}
@@ -170,6 +170,5 @@ export function AdminCategoriesPage() {
           </div>
         )}
       </div>
-    </AdminLayout>
   );
 }

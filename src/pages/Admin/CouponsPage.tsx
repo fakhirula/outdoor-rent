@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { ApiClient, type Coupon } from '../../api';
-
-const api = new ApiClient(import.meta.env.BUN_PUBLIC_API_BASE_URL || 'http://localhost:8000/api/v1');
+import { useAuth } from '../../hooks';
+import type { Coupon } from '../../api';
 
 export default function CouponsPage() {
+  const { client } = useAuth();
   const [coupons, setCoupons] = useState<Coupon[]>([]);
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
@@ -24,15 +24,13 @@ export default function CouponsPage() {
   });
 
   useEffect(() => {
-    const token = localStorage.getItem('token');
-    if (token) api.setToken(token);
     loadCoupons();
   }, []);
 
   const loadCoupons = async () => {
     try {
       setLoading(true);
-      const res = await api.getCoupons();
+      const res = await client.getCoupons();
       setCoupons(res.data);
     } catch (error) {
       console.error('Failed to load coupons:', error);
@@ -59,9 +57,9 @@ export default function CouponsPage() {
       };
 
       if (editingCoupon) {
-        await api.updateCoupon(editingCoupon.id, payload);
+        await client.updateCoupon(editingCoupon.id, payload);
       } else {
-        await api.createCoupon(payload);
+        await client.createCoupon(payload);
       }
 
       setShowModal(false);
@@ -77,7 +75,7 @@ export default function CouponsPage() {
     if (!confirm('Yakin ingin menghapus coupon ini?')) return;
     
     try {
-      await api.deleteCoupon(id);
+      await client.deleteCoupon(id);
       loadCoupons();
     } catch (error) {
       console.error('Failed to delete coupon:', error);

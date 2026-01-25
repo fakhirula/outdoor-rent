@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { useAuth } from "../../lib/auth";
-import type { Rental } from "../../api";
+import { useAuth } from '../../hooks/useAuth';
+import type { Rental } from '../../api';
 import { Link } from "react-router-dom";
 
 export default function RentalsList() {

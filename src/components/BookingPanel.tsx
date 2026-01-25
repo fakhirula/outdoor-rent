@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { ApiClient, Item, Rental, Payment } from "../api";
+import type { ApiClient, Item, Rental, Payment } from '../api';
 
 export function BookingPanel({
   item,

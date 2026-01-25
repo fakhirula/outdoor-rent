@@ -4,11 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "sh -c \"bun run tw:build && (bun run tw:watch &) && bun --hot src/index.ts\"",
-    "tw:build": "bunx tailwindcss -c tailwind.config.ts -i ./src/tailwind.css -o ./src/tw.css --minify",
-    "tw:watch": "bunx tailwindcss -c tailwind.config.ts -i ./src/tailwind.css -o ./src/tw.css -w",
+    "dev": "sh -c \"bun run tw:build && (bun run tw:watch &) && bun --hot ./src/index.html --port=3000\"",
+    "tw:build": "bunx tailwindcss -c tailwind.config.ts -i ./src/assets/styles/tailwind.css -o ./src/assets/styles/tw.css --minify",
+    "tw:watch": "bunx tailwindcss -c tailwind.config.ts -i ./src/assets/styles/tailwind.css -o ./src/assets/styles/tw.css -w",
     "build": "bun run tw:build && bun build ./src/index.html --outdir=dist --sourcemap --target=browser --minify --define:process.env.NODE_ENV='\"production\"' --env='BUN_PUBLIC_*'",
-    "start": "NODE_ENV=production bun src/index.ts"
+    "start": "NODE_ENV=production bun ./src/index.html --port=3000"
   },
   "dependencies": {
     "react": "^19",

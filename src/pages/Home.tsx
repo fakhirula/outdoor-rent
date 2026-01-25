@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Catalog } from "../components/Catalog";
 import { BookingPanel, PaymentPanel } from "../components/BookingPanel";
-import type { Item, Rental } from "../api";
-import { useAuth } from "../lib/auth";
+import type { Item, Rental } from '../api';
+import { useAuth } from '../hooks/useAuth';
 
 export default function Home() {
   const { client } = useAuth();
