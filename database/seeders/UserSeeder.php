@@ -6,6 +6,7 @@ use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Ramsey\Uuid\Uuid;
 
 class UserSeeder extends Seeder
 {
@@ -15,8 +16,8 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         DB::table('users')->insert([
-            ['name' => 'Administrator', 'email' => 'admin@outdoor.com', 'password' => Hash::make('admin123'), 'role' => 'admin', 'created_at' => now(), 'updated_at' => now()],
-            ['name' => 'Fakhirul Akmal', 'email' => 'user@outdoor.com', 'password' => Hash::make('user123'), 'role' => 'user', 'created_at' => now(), 'updated_at' => now()],
+            ['uuid' => Uuid::uuid7(), 'name' => 'Administrator', 'email' => 'admin@example.com', 'password' => Hash::make('password'), 'role' => 'admin', 'created_at' => now(), 'updated_at' => now()],
+            ['uuid' => Uuid::uuid7(), 'name' => 'Fakhirul Akmal', 'email' => 'user@example.com', 'password' => Hash::make('password'), 'role' => 'user', 'created_at' => now(), 'updated_at' => now()],
         ]);
     }
 }

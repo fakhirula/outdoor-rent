@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('items', function (Blueprint $table) {
             $table->id();
+            $table->uuid('uuid')->unique();
             $table->foreignId('category_id')->constrained()->onDelete('cascade');
             $table->string('name');
             $table->text('description');
@@ -21,6 +22,8 @@ return new class extends Migration
             $table->integer('quantity_available');
             $table->decimal('rental_price_per_day', 10, 2);
             $table->enum('status', ['available', 'unavailable', 'maintenance']);
+            $table->index('status');
+            $table->softDeletes();
             $table->timestamps();
         });
     }

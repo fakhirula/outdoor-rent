@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\GeneratesUuid;
 use Illuminate\Database\Eloquent\Model;
 
 class Payment extends Model
 {
+    use GeneratesUuid;
+
     protected $table = 'payments';
     protected $guarded = [];
 

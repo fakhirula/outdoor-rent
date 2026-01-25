@@ -29,4 +29,14 @@ class ItemController extends Controller
             'data' => $item
         ]);
     }
+
+    public function showByUuid(string $uuid)
+    {
+        $item = Item::with('category')->where('uuid', $uuid)->firstOrFail();
+
+        return response()->json([
+            'success' => true,
+            'data' => $item
+        ]);
+    }
 }

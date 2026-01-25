@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\GeneratesUuid;
 use Illuminate\Database\Eloquent\Model;
 
 class Coupon extends Model
 {
+    use GeneratesUuid;
+
     protected $table = 'coupons';
     protected $guarded = [];
 

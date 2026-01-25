@@ -13,8 +13,13 @@ return new class extends Migration
     {
         Schema::create('payments', function (Blueprint $table) {
             $table->id();
+            $table->uuid('uuid')->unique();
             $table->foreignId('rental_id')->constrained()->onDelete('cascade');
-            $table->foreignId('bank_account_id')->constrained()->onDelete('set null')->nullable();
+            // Allow nulls so FK can set null on delete
+            $table->foreignId('bank_account_id')
+                ->nullable()
+                ->constrained()
+                ->nullOnDelete();
             $table->string('method');
             $table->decimal('amount_paid', 10, 2);
             $table->string('proof_of_payment')->nullable();

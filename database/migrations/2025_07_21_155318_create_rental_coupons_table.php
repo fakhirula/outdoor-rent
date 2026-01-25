@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('rental_coupons', function (Blueprint $table) {
             $table->id();
+            $table->uuid('uuid')->unique();
             $table->foreignId('rental_id')->constrained()->onDelete('cascade');
             $table->foreignId('coupon_id')->constrained()->onDelete('cascade');
             $table->decimal('discount_value', 10, 2);

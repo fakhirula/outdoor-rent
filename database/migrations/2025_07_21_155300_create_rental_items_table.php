@@ -13,11 +13,17 @@ return new class extends Migration
     {
         Schema::create('rental_items', function (Blueprint $table) {
             $table->id();
+            $table->uuid('uuid')->unique();
             $table->foreignId('rental_id')->constrained()->onDelete('cascade');
             $table->foreignId('item_id')->constrained()->onDelete('cascade');
             $table->integer('quantity');
             $table->decimal('price_per_day', 10, 2);
             $table->decimal('total_price', 10, 2);
+            $table->string('condition_out')->nullable();
+            $table->string('condition_in')->nullable();
+            $table->text('condition_notes')->nullable();
+            $table->index('item_id');
+            $table->softDeletes();
             $table->timestamps();
         });
     }

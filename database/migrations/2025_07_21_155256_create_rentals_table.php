@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('rentals', function (Blueprint $table) {
             $table->id();
+            $table->uuid('uuid')->unique();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->string('rental_code')->unique();
             $table->date('rental_date');
@@ -23,7 +24,15 @@ return new class extends Migration
             $table->enum('status', ['pending', 'confirmed', 'ongoing', 'returned', 'late', 'cancelled']);
             $table->decimal('total_price', 10, 2);
             $table->enum('payment_status', ['unpaid', 'paid', 'failed']);
+            $table->decimal('security_deposit', 10, 2)->default(0);
+            $table->string('deposit_status')->default('unpaid');
+            $table->decimal('late_fee_rate', 5, 2)->default(0);
+            $table->decimal('late_fee_amount', 10, 2)->default(0);
+            $table->decimal('damage_fee_amount', 10, 2)->default(0);
+            $table->dateTime('payment_due_at')->nullable();
             $table->text('notes')->nullable();
+            $table->index(['rental_date', 'return_due_date']);
+            $table->softDeletes();
             $table->timestamps();
         });
     }
