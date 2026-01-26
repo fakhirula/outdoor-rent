@@ -1,61 +1,422 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🏕️ CampHub Backend API
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+RESTful API untuk CampHub - Platform sewa perlengkapan outdoor terpercaya. Dibangun dengan Laravel 11 + MySQL.
 
-## About Laravel
+## 🚀 Tech Stack
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Framework**: Laravel 11
+- **PHP**: 8.2+
+- **Database**: MySQL 8.0
+- **Authentication**: Laravel Sanctum (JWT)
+- **Deployment**: Docker + Podman Compose
+- **Testing**: PHPUnit
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 📁 Project Structure
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+```
+app/
+├── Http/
+│   └── Controllers/
+│       ├── AuthController.php
+│       ├── BankAccountController.php
+│       ├── BrandController.php
+│       ├── BundleController.php
+│       ├── CategoryController.php
+│       ├── CouponController.php
+│       ├── InventoryMovementController.php
+│       ├── ItemController.php
+│       ├── PaymentController.php
+│       ├── RentalController.php
+│       └── ReservationController.php
+├── Models/
+│   ├── BankAccount.php
+│   ├── Brand.php
+│   ├── Bundle.php
+│   ├── BundleItem.php
+│   ├── Category.php
+│   ├── Coupon.php
+│   ├── InventoryMovement.php
+│   ├── Item.php
+│   ├── Payment.php
+│   ├── Rental.php
+│   ├── RentalCoupon.php
+│   ├── RentalItem.php
+│   ├── Reservation.php
+│   └── User.php
+├── Providers/
+│   ├── AppServiceProvider.php
+│   └── AuthServiceProvider.php
+└── ...
 
-## Learning Laravel
+database/
+├── migrations/           # 16 migration files
+├── seeders/             # 17 seeder files
+└── factories/
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+routes/
+├── api.php              # API routes
+├── web.php
+└── console.php
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+config/
+├── database.php
+├── auth.php
+├── sanctum.php
+└── ...
+```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 📦 Installation
 
-## Laravel Sponsors
+### Via Docker (Recommended)
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```bash
+cd podman
 
-### Premium Partners
+# Start containers
+podman-compose up -d
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+# Install dependencies
+podman-compose exec backend composer install
 
-## Contributing
+# Generate key
+podman-compose exec backend php artisan key:generate
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+# Run migrations & seeders
+podman-compose exec backend php artisan migrate:fresh --seed
 
-## Code of Conduct
+# Check container status
+podman-compose ps
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Manual Installation
 
-## Security Vulnerabilities
+```bash
+cd be
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+# Install dependencies
+composer install
 
-## License
+# Copy environment
+cp .env.example .env
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# Generate key
+php artisan key:generate
+
+# Configure database di .env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=camphub
+DB_USERNAME=root
+DB_PASSWORD=
+
+# Run migrations
+php artisan migrate:fresh --seed
+
+# Start server
+php artisan serve --port=8301
+```
+
+## 🔧 Environment Variables
+
+```bash
+APP_NAME=CampHub
+APP_ENV=local
+APP_KEY=base64:...
+APP_DEBUG=true
+APP_URL=http://localhost:8301
+
+DB_CONNECTION=mysql
+DB_HOST=mysql
+DB_PORT=3306
+DB_DATABASE=outdoorrentdb
+DB_USERNAME=outdoorrent
+DB_PASSWORD=password123
+
+SANCTUM_STATEFUL_DOMAINS=localhost,localhost:3000,127.0.0.1:3000
+SESSION_DRIVER=cookie
+```
+
+## 🗄️ Database Schema
+
+### 16 Tables
+
+1. **users** - User accounts (admin, customer)
+2. **categories** - Item categories
+3. **brands** - Product brands
+4. **items** - Rental items
+5. **bundles** - Product bundles
+6. **bundle_items** - Items dalam bundle
+7. **rentals** - Rental transactions
+8. **rental_items** - Items dalam rental
+9. **coupons** - Discount coupons
+10. **rental_coupons** - Coupons applied to rentals
+11. **payments** - Payment transactions
+12. **bank_accounts** - Payment bank accounts
+13. **reservations** - Item reservations
+14. **inventory_movements** - Stock movements
+15. **personal_access_tokens** - Sanctum tokens
+16. **cache**, **jobs** - Laravel system tables
+
+### 17 Seeders (154+ Records)
+
+```bash
+# Seed data includes:
+- 3 Users (admin, customer)
+- 5 Brands
+- 5 Categories
+- 15 Items
+- 3 Bundles + items
+- 5 Coupons
+- 3 Bank Accounts
+- 5 Rentals + items
+- 5 Payments
+- 3 Reservations
+- 5 Inventory Movements
+```
+
+## 🛣️ API Routes
+
+### Authentication
+```
+POST   /api/v1/login          # Login
+POST   /api/v1/register       # Register
+POST   /api/v1/logout         # Logout
+GET    /api/v1/me             # Current user
+```
+
+### Items
+```
+GET    /api/v1/items                    # List items
+GET    /api/v1/items/uuid/{uuid}        # Get by UUID
+POST   /api/v1/items                    # Create
+PUT    /api/v1/items/uuid/{uuid}        # Update
+DELETE /api/v1/items/uuid/{uuid}        # Delete
+```
+
+### Categories
+```
+GET    /api/v1/categories               # List
+GET    /api/v1/categories/uuid/{uuid}   # Get by UUID
+POST   /api/v1/categories               # Create
+PUT    /api/v1/categories/uuid/{uuid}   # Update
+DELETE /api/v1/categories/uuid/{uuid}   # Delete
+```
+
+### Brands
+```
+GET    /api/v1/brands                   # List
+GET    /api/v1/brands/uuid/{uuid}       # Get by UUID
+POST   /api/v1/brands                   # Create
+PUT    /api/v1/brands/uuid/{uuid}       # Update
+DELETE /api/v1/brands/uuid/{uuid}       # Delete
+```
+
+### Rentals
+```
+GET    /api/v1/rentals                  # List
+GET    /api/v1/rentals/uuid/{uuid}      # Get by UUID
+POST   /api/v1/rentals                  # Create
+PUT    /api/v1/rentals/uuid/{uuid}      # Update status
+DELETE /api/v1/rentals/uuid/{uuid}      # Delete
+```
+
+### Payments
+```
+GET    /api/v1/payments                 # List
+GET    /api/v1/payments/uuid/{uuid}     # Get by UUID
+POST   /api/v1/payments                 # Create + upload proof
+PUT    /api/v1/payments/uuid/{uuid}     # Update status
+DELETE /api/v1/payments/uuid/{uuid}     # Delete
+```
+
+### Bundles
+```
+GET    /api/v1/bundles                  # List
+GET    /api/v1/bundles/{uuid}           # Get by UUID
+POST   /api/v1/bundles                  # Create
+PUT    /api/v1/bundles/{uuid}           # Update
+DELETE /api/v1/bundles/{uuid}           # Delete
+POST   /api/v1/bundles/{uuid}/items     # Add items
+DELETE /api/v1/bundles/{uuid}/items/{id} # Remove item
+```
+
+### Coupons
+```
+GET    /api/v1/coupons                  # List
+GET    /api/v1/coupons/{id}             # Get by ID
+POST   /api/v1/coupons                  # Create
+PUT    /api/v1/coupons/{id}             # Update
+DELETE /api/v1/coupons/{id}             # Delete
+POST   /api/v1/coupons/check            # Validate coupon
+```
+
+### Bank Accounts
+```
+GET    /api/v1/bank-accounts            # List
+POST   /api/v1/bank-accounts            # Create
+PUT    /api/v1/bank-accounts/uuid/{uuid} # Update
+DELETE /api/v1/bank-accounts/uuid/{uuid} # Delete
+```
+
+### Reservations
+```
+GET    /api/v1/reservations             # List
+POST   /api/v1/reservations             # Create
+PUT    /api/v1/reservations/uuid/{uuid} # Update
+DELETE /api/v1/reservations/uuid/{uuid} # Delete
+```
+
+### Inventory Movements
+```
+GET    /api/v1/inventory-movements      # List
+POST   /api/v1/inventory-movements      # Create
+```
+
+### Users
+```
+GET    /api/v1/users                    # List
+GET    /api/v1/users/uuid/{uuid}        # Get by UUID
+```
+
+## 🔐 Authentication
+
+Menggunakan Laravel Sanctum dengan JWT tokens:
+
+```bash
+# Login request
+POST /api/v1/login
+{
+  "email": "admin@example.com",
+  "password": "password"
+}
+
+# Response
+{
+  "success": true,
+  "message": "Login successful",
+  "token": "1|xyz...",
+  "user": {
+    "id": 1,
+    "uuid": "...",
+    "name": "Admin",
+    "email": "admin@example.com"
+  }
+}
+
+# Authenticated requests
+Authorization: Bearer 1|xyz...
+```
+
+## 🧪 Testing
+
+```bash
+# Run all tests
+php artisan test
+
+# Run specific test
+php artisan test --filter=ItemTest
+
+# With coverage
+php artisan test --coverage
+```
+
+## 📝 API Response Format
+
+Success:
+```json
+{
+  "success": true,
+  "data": {...},
+  "message": "Operation successful"
+}
+```
+
+Error:
+```json
+{
+  "success": false,
+  "message": "Error message",
+  "errors": {...}
+}
+```
+
+## 🚢 Deployment
+
+### Docker Compose
+
+```yaml
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8301:80"
+    environment:
+      - DB_HOST=mysql
+      - DB_DATABASE=outdoorrentdb
+    volumes:
+      - ./be:/var/www/html
+
+  mysql:
+    image: mysql:8.0
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_DATABASE: outdoorrentdb
+      MYSQL_USER: outdoorrent
+      MYSQL_PASSWORD: password123
+```
+
+### Production
+
+```bash
+# Optimize
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+
+# Migrations
+php artisan migrate --force
+
+# Set permissions
+chmod -R 775 storage bootstrap/cache
+```
+
+## 📊 Database Maintenance
+
+```bash
+# Reset database
+php artisan migrate:fresh --seed
+
+# Clear cache
+php artisan cache:clear
+php artisan config:clear
+php artisan route:clear
+
+# Check database connection
+php artisan db:show
+
+# View migrations status
+php artisan migrate:status
+```
+
+## 🛡️ Security
+
+- CORS configured untuk frontend
+- Sanctum token authentication
+- CSRF protection
+- SQL injection prevention (Eloquent ORM)
+- Input validation & sanitization
+- Rate limiting on API routes
+
+## 📄 License
+
+MIT License
+
+## 👥 Authors
+
+- **CampHub Team** - [GitHub](https://github.com/fakhirula/camphub)
+
+---
+
+Built with ❤️ using Laravel 11
