@@ -1,6 +1,6 @@
-# Outdoor Rent Frontend
+# CampHub Frontend
 
-A Bun + React + Tailwind frontend for Outdoor Rent, styled as an e-commerce + booking experience and fully UUID-aware.
+A Bun + React + Tailwind frontend for CampHub, styled as an e-commerce + booking experience and fully UUID-aware.
 
 ## Folder Structure (Best Practice)
 

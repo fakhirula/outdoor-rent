@@ -9,10 +9,10 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8 text-left">
           {/* Brand */}
           <div>
-            <h3 className="text-xl font-bold mb-4">Outdoor Rent</h3>
+            <h3 className="text-xl font-bold mb-4">CampHub</h3>
             <p className="text-sm mb-4">Penyedia perlengkapan outdoor berkualitas dengan harga terjangkau dan layanan terpercaya.</p>
             <div className="flex gap-4">
-              <a href="https://instagram.com/outdoorrent.id" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-semibold">Instagram</a>
+              <a href="https://instagram.com/camphub.id" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-semibold">Instagram</a>
               <a href="https://wa.me/6285123456789" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-semibold">WhatsApp</a>
             </div>
           </div>
@@ -63,7 +63,7 @@ export function Footer() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-sm text-left">
             {/* Copyright */}
             <div>
-              <p>&copy; {currentYear} Outdoor Rent. All rights reserved.</p>
+              <p>&copy; {currentYear} CampHub. All rights reserved.</p>
             </div>
 
             {/* Legal */}

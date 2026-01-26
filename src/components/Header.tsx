@@ -27,9 +27,9 @@ export function Header() {
     <header className="sticky top-0 z-50 bg-base-100 shadow-sm">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="text-2xl font-semibold px-2 py-1 border border-gray-900">OR</div>
+          <div className="text-2xl font-semibold px-2 py-1 border border-gray-900">CH</div>
           <div>
-            <h1 className="text-2xl font-bold text-base-content">Outdoor Rent</h1>
+            <h1 className="text-2xl font-bold text-base-content">CampHub</h1>
             <p className="text-xs text-base-content/60 -mt-1">Premium Gear Rental</p>
           </div>
         </div>

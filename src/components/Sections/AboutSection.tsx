@@ -17,9 +17,9 @@ export function AboutSection() {
           {/* Content */}
           <div className="order-1 lg:order-2 space-y-6">
             <div>
-              <h2 className="text-4xl font-bold text-gray-900 mb-4">Tentang Outdoor Rent</h2>
+              <h2 className="text-4xl font-bold text-gray-900 mb-4">Tentang CampHub</h2>
               <p className="text-gray-600 text-lg leading-relaxed mb-4">
-                Outdoor Rent adalah platform terpercaya untuk menyewa perlengkapan outdoor berkualitas tinggi. Sejak 2020, kami telah membantu ribuan petualang mewujudkan impian mereka dengan menyediakan peralatan terbaik dengan harga terjangkau.
+                CampHub adalah platform terpercaya untuk menyewa perlengkapan outdoor berkualitas tinggi. Sejak 2020, kami telah membantu ribuan petualang mewujudkan impian mereka dengan menyediakan peralatan terbaik dengan harga terjangkau.
               </p>
               <p className="text-gray-600 text-lg leading-relaxed mb-4">
                 Kami percaya bahwa setiap orang berhak menikmati keindahan alam tanpa harus mengeluarkan biaya besar untuk membeli peralatan. Itulah mengapa kami menawarkan solusi sewa yang fleksibel dan terjangkau.

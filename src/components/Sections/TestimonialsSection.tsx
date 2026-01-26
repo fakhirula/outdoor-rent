@@ -7,7 +7,7 @@ const testimonials = [
     name: "Rina Wijaya",
     role: "Pemula Hiking",
     image: "https://i.pravatar.cc/150?img=1",
-    text: "Awalnya saya takut membeli perlengkapan hiking karena mahal. Tapi dengan sewa di Outdoor Rent, saya bisa mencoba dan tahu apa yang aku suka. Sekarang sudah naik gunung 5 kali! Terima kasih Outdoor Rent.",
+    text: "Awalnya saya takut membeli perlengkapan hiking karena mahal. Tapi dengan sewa di CampHub, saya bisa mencoba dan tahu apa yang aku suka. Sekarang sudah naik gunung 5 kali! Terima kasih CampHub.",
     rating: 5,
   },
   {
@@ -15,7 +15,7 @@ const testimonials = [
     name: "Dedi Gunawan",
     role: "Adventure Enthusiast",
     image: "https://i.pravatar.cc/150?img=3",
-    text: "Sebagai pemandu gunung, saya sering merekomendasikan Outdoor Rent kepada klien saya. Kualitasnya terjamin, harganya kompetitif, dan pelayanannya sangat profesional. Terus berkembang ya!",
+    text: "Sebagai pemandu gunung, saya sering merekomendasikan CampHub kepada klien saya. Kualitasnya terjamin, harganya kompetitif, dan pelayanannya sangat profesional. Terus berkembang ya!",
     rating: 5,
   },
   {
@@ -31,7 +31,7 @@ const testimonials = [
     name: "Yanto Kusuma",
     role: "Content Creator",
     image: "https://i.pravatar.cc/150?img=7",
-    text: "Untuk project konten outdoor saya, Outdoor Rent adalah partner terbaik. Mereka memahami kebutuhan saya dan selalu siap mendukung. Hasilnya konten berkualitas dan followers pun bertambah!",
+    text: "Untuk project konten outdoor saya, CampHub adalah partner terbaik. Mereka memahami kebutuhan saya dan selalu siap mendukung. Hasilnya konten berkualitas dan followers pun bertambah!",
     rating: 5,
   },
 ];

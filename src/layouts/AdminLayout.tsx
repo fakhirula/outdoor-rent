@@ -44,7 +44,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
       <aside className="w-64 border-r border-base-300 bg-base-100 flex flex-col shadow-lg">
         <div className="p-6 border-b border-base-300 space-y-2">
           <Link to="/" className="text-xl font-bold flex items-center gap-2">
-            Outdoor Rent
+            CampHub Admin
           </Link>
           {user && (
             <div className="text-xs text-base-content/70 bg-base-200 p-2 rounded">

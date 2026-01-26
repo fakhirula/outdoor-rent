@@ -217,7 +217,7 @@ export default function BankAccountsPage() {
                   value={formData.account_name}
                   onChange={(e) => setFormData({ ...formData, account_name: e.target.value })}
                   className="input input-bordered"
-                  placeholder="contoh: PT Outdoor Rent Indonesia"
+                  placeholder="contoh: PT CampHub Indonesia"
                   required
                 />
               </div>
